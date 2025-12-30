@@ -1,0 +1,35 @@
+[36mvite v7.3.0 [32mbuilding client environment for production...[36m[39m
+transforming...
+Found 1 warning while optimizing generated CSS:
+
+Ôöé   }
+Ôöé }
+Ôöé @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap');
+Ôöå        ^-- @import rules must precede all rules aside from @charset and @layer statements
+Ôöå
+Ôöé :root {
+Ôöé   --background: #000000;
+
+[32mÔ£ô[39m 515 modules transformed.
+Ô£ù Build failed in 1.78s
+error during build:
+src/pages/HomePage.jsx (4:24): "FiRocket" is not exported by "node_modules/react-icons/fi/index.mjs", imported by "src/pages/HomePage.jsx".
+file: E:/new_procet/frontend/src/pages/HomePage.jsx:4:24
+
+2: import { Link } from "react-router-dom";
+3: import { Button } from "../components/ui";
+4: import { FiCheckCircle, FiRocket, FiShield, FiLayout } from "react-icons/fi";
+                           ^
+5: 
+6: function HomePage() {
+
+    at getRollupError (file:///E:/new_procet/frontend/node_modules/rollup/dist/es/shared/parseAst.js:401:41)
+    at error (file:///E:/new_procet/frontend/node_modules/rollup/dist/es/shared/parseAst.js:397:42)
+    at Module.error (file:///E:/new_procet/frontend/node_modules/rollup/dist/es/shared/node-entry.js:17022:16)
+    at Module.traceVariable (file:///E:/new_procet/frontend/node_modules/rollup/dist/es/shared/node-entry.js:17478:29)
+    at ModuleScope.findVariable (file:///E:/new_procet/frontend/node_modules/rollup/dist/es/shared/node-entry.js:15141:39)
+    at FunctionScope.findVariable (file:///E:/new_procet/frontend/node_modules/rollup/dist/es/shared/node-entry.js:5688:38)
+    at FunctionBodyScope.findVariable (file:///E:/new_procet/frontend/node_modules/rollup/dist/es/shared/node-entry.js:5688:38)
+    at Identifier.bind (file:///E:/new_procet/frontend/node_modules/rollup/dist/es/shared/node-entry.js:5462:40)
+    at CallExpression.bind (file:///E:/new_procet/frontend/node_modules/rollup/dist/es/shared/node-entry.js:2825:28)
+    at CallExpression.bind (file:///E:/new_procet/frontend/node_modules/rollup/dist/es/shared/node-entry.js:12172:15)
