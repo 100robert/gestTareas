@@ -17,7 +17,7 @@ function AboutPage() {
         animate={{ opacity: 1, scale: 1 }}
         className="text-center mb-32"
       >
-        <div className="inline-flex items-center gap-2 px-4 py-2 rounded-2xl bg-white/[0.03] border border-white/10 mb-8">
+        <div className="inline-flex items-center gap-2 px-4 py-2 rounded-2xl bg-white/3 border border-white/10 mb-8">
           <FiTarget className="text-indigo-400" />
           <span className="text-[10px] font-black uppercase tracking-widest text-gray-500">Nuestra Trayectoria</span>
         </div>
@@ -80,7 +80,7 @@ function AboutPage() {
         </p>
         <div className="flex flex-wrap justify-center gap-4">
           {["React 19", "Framer Motion", "Tailwind 4", "Vite 6"].map(tech => (
-            <span key={tech} className="px-5 py-2 rounded-[1rem] bg-white/[0.03] border border-white/10 text-[10px] font-black uppercase tracking-tighter text-gray-400">
+            <span key={tech} className="px-5 py-2 rounded-2xl bg-white/3 border border-white/10 text-[10px] font-black uppercase tracking-tighter text-gray-400">
               {tech}
             </span>
           ))}

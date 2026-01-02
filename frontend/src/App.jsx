@@ -5,7 +5,7 @@ import { useAuth } from "./context/AuthContext";
 import { TaskProvider } from "./context/TareaContext";
 
 import Navbar from "./components/navbar/Navbar";
-import { Card, Container } from "./components/ui"; // Cambiamos: usamos Card como contenedor principal
+import { Container } from "./components/ui";
 import { ProtectedRoute } from "./components/ProtectedRoute";
 
 import HomePage from "./pages/HomePage";
@@ -22,56 +22,36 @@ function App() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-[#0f0a1a] flex items-center justify-center">
-        <h1 className="text-3xl font-bold text-white/80">Cargando...</h1>
+      <div className="min-h-screen bg-[#0a0a0f] flex items-center justify-center">
+        <motion.div
+          animate={{ rotate: 360 }}
+          transition={{ duration: 1, repeat: Infinity, ease: "linear" }}
+          className="w-16 h-16 border-4 border-transparent border-t-cyan-400 rounded-full"
+        />
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-[#020202] text-white selection:bg-indigo-500/30">
-      {/* Fondo con Orbes Vibrantes (Tendencia 2025-2026) */}
-      <div className="fixed inset-0 overflow-hidden pointer-events-none -z-10">
-        <motion.div
-          animate={{
-            scale: [1, 1.2, 1],
-            x: [0, 100, 0],
-            y: [0, 50, 0],
-          }}
-          transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
-          className="absolute -top-[10%] -left-[10%] w-[50%] h-[50%] rounded-full bg-indigo-600/20 blur-[120px]"
-        />
-        <motion.div
-          animate={{
-            scale: [1, 1.3, 1],
-            x: [0, -80, 0],
-            y: [0, 120, 0],
-          }}
-          transition={{ duration: 25, repeat: Infinity, ease: "linear" }}
-          className="absolute top-[20%] -right-[5%] w-[45%] h-[45%] rounded-full bg-purple-600/20 blur-[100px]"
-        />
-        <motion.div
-          animate={{
-            scale: [1.2, 1, 1.2],
-            x: [0, 150, 0],
-            y: [0, -100, 0],
-          }}
-          transition={{ duration: 18, repeat: Infinity, ease: "linear" }}
-          className="absolute -bottom-[5%] left-[10%] w-[40%] h-[40%] rounded-full bg-blue-600/15 blur-[110px]"
-        />
-        <motion.div
-          animate={{
-            scale: [1, 1.1, 1],
-            x: [0, -50, 0],
-            y: [0, 50, 0],
-          }}
-          transition={{ duration: 15, repeat: Infinity, ease: "linear" }}
-          className="absolute bottom-[10%] right-[15%] w-[35%] h-[35%] rounded-full bg-pink-600/15 blur-[90px]"
-        />
+    <div className="min-h-screen bg-[#0a0a0f] text-white selection:bg-cyan-500/30 relative overflow-hidden">
+      {/* Grid de fondo */}
+      <div className="fixed inset-0 pointer-events-none opacity-[0.03]"
+        style={{
+          backgroundImage: `
+               linear-gradient(rgba(0, 212, 255, 0.3) 1px, transparent 1px),
+               linear-gradient(90deg, rgba(0, 212, 255, 0.3) 1px, transparent 1px)
+             `,
+          backgroundSize: '50px 50px'
+        }}
+      />
+
+      {/* Gradiente sutil en el fondo */}
+      <div className="fixed inset-0 pointer-events-none">
+        <div className="absolute top-0 left-0 w-full h-full bg-linear-to-b from-cyan-900/5 via-transparent to-pink-900/5" />
       </div>
 
       <div className="relative z-10 flex flex-col min-h-screen">
-        <Navbar /> {/* Asegúrate de que tu Navbar también use glassmorphism */}
+        <Navbar />
 
         <Container>
           <Routes>
